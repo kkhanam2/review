@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -106,6 +107,8 @@ def transcribe(video_path: Path, model_size: str) -> tuple[str, str]:
               file=sys.stderr)
         return "", ""
 
+    # 네트워크가 제한된 환경에서도 받아지도록 일반 CDN 경로 사용
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     try:
         model = WhisperModel(model_size, device="auto", compute_type="int8")
         segments, info = model.transcribe(str(video_path), vad_filter=True)
