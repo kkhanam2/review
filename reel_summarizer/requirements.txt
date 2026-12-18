@@ -1,3 +1,4 @@
 anthropic>=2.22
 yt-dlp
 faster-whisper
+av<16  # faster-whisper 1.2.1 은 PyAV 16+ 와 호환되지 않음
